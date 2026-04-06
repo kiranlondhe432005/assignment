@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background-start: #f0fdfa; /* teal-50 */
+    --background-end: #ccfbf1;   /* teal-100 */
+    --surface: #ffffff;          /* White cards for popping contrast */
+    --text-main: #134e4a;        /* teal-900 */
+    --text-muted: #0f766e;       /* teal-700 */
+    --border: #99f6e4;           /* teal-200 */
+  }
+
+  .dark {
+    --background-start: #042f2e; /* teal-950 */
+    --background-end: #134e4a;   /* teal-900 */
+    --surface: #115e59;          /* teal-800 */
+    --text-main: #f0fdfa;        /* teal-50 */
+    --text-muted: #5eead4;       /* teal-300 */
+    --border: #0f766e;           /* teal-700 */
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  @apply text-textMain antialiased transition-colors duration-300;
+  background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background-start);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
